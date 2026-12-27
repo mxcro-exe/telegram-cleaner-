@@ -20,6 +20,7 @@ INCLUDE_FILES = [
 ]
 
 INCLUDE_DIRS = [
+    "assets",
     "cleaner_core",
     "web",
 ]
