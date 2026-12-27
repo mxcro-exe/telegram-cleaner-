@@ -1,0 +1,6 @@
+# Add Group or Channel names, @usernames, or IDs to KEEP (one per line).
+# Matching is case-insensitive and ignores extra spaces. Lines starting with # are ignored.
+# Examples:
+# College Updates
+# @my_favorite_channel
+# -1001234567890

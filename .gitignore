@@ -1,0 +1,12 @@
+config.json
+*.session
+*.session-journal
+scan_report*.txt
+cleanup_log.txt
+telegram_cleaner_ready.zip
+profiles/
+.cleargram/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

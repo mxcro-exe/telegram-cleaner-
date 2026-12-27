@@ -1,0 +1,5 @@
+# Add friends' Full Names, @usernames, or User IDs to KEEP (one per line).
+# Matching is case-insensitive and ignores extra spaces. Lines starting with # are ignored.
+# Examples:
+# Rahul Kumar
+# @best_friend

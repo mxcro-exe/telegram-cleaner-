@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0066CC">
+  <title>ClearGram Studio — Local Telegram Cleaner</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
+    Local server unreachable. Viewing cached shell and last known snapshot.
+  </div>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/icon.svg" alt="" width="32" height="32" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">ClearGram</span>
+          <span id="account-pill" class="account-pill">Not connected</span>
+        </div>
+      </div>
+
+      <div class="topbar-search-wrap">
+        <label for="global-search" class="sr-only">Search chats across all lists</label>
+        <input
+          id="global-search"
+          type="search"
+          class="search-input"
+          placeholder="Search chats, @usernames, or IDs"
+          aria-keyshortcuts="/ Control+k"
+          autocomplete="off"
+        >
+        <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Workspace controls">
+        <div class="profile-select-wrap">
+          <label for="profile-select" class="sr-only">Account profile</label>
+          <select id="profile-select" class="select-control" title="Switch account profile">
+            <option value="default">Profile: default</option>
+          </select>
+        </div>
+
+        <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="Cycle color theme" title="Theme: System">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+
+        <button id="shortcuts-btn" type="button" class="icon-btn" aria-label="Keyboard shortcuts" title="Shortcuts (?)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+            <path d="M7 10h2M11 10h2M15 10h2M8 15h8"></path>
+          </svg>
+        </button>
+
+        <button id="settings-btn" type="button" class="icon-btn" aria-label="Open privacy and preferences" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <button id="install-pwa-btn" type="button" class="btn btn-secondary hidden">Install App</button>
+      </nav>
+    </div>
+
+    <div class="stepper-bar" role="tablist" aria-label="Cleanup workflow stages">
+      <button type="button" role="tab" class="step-pill is-active" data-view="connect" aria-selected="true">
+        <span class="step-num">1</span> Connect
+      </button>
+      <button type="button" role="tab" class="step-pill" data-view="curate" aria-selected="false">
+        <span class="step-num">2</span> Curate &amp; Protect
+      </button>
+      <button type="button" role="tab" class="step-pill" data-view="execute" aria-selected="false">
+        <span class="step-num">3</span> Confirm &amp; Clean
+      </button>
+      <button type="button" role="tab" class="step-pill" data-view="quarantine" aria-selected="false">
+        <span class="step-num">4</span> Quarantine <span id="quarantine-badge" class="mini-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell">
+    <!-- Pairing PIN Modal / Overlay if browser not authenticated -->
+    <section id="pair-view" class="panel pair-card hidden" aria-labelledby="pair-heading">
+      <h1 id="pair-heading" class="h1">Pair This Browser</h1>
+      <p class="muted">Enter the 6-digit Pairing PIN shown in your terminal launcher to access ClearGram Studio.</p>
+      <form id="pair-form" class="stack-md" novalidate>
+        <div class="field">
+          <label for="pair-pin-input" class="field-label">6-Digit Pairing PIN</label>
+          <input id="pair-pin-input" type="text" inputmode="numeric" maxlength="12" class="text-input" required>
+          <p class="field-helper">Or open the tokenized localhost link printed when starting the app.</p>
+          <p id="pair-error" class="field-error hidden" role="alert"></p>
+        </div>
+        <button type="submit" class="btn btn-primary">Unlock ClearGram</button>
+      </form>
+    </section>
+
+    <!-- 60-Second Onboarding Guide -->
+    <section id="onboarding-banner" class="onboarding-card hidden" aria-label="Quick start guide">
+      <div class="onboarding-header">
+        <div>
+          <h2 class="h3">Get clean in 60 seconds</h2>
+          <p class="muted">Bots, Saved Messages, and Telegram OTP chats (777000 / 42777) are permanently locked against deletion.</p>
+        </div>
+        <button id="dismiss-onboarding-btn" type="button" class="btn btn-subtle">Dismiss</button>
+      </div>
+      <div class="onboarding-steps">
+        <div class="mini-card">
+          <strong>1. Connect safely</strong>
+          <p>Use your saved session, scan a Telegram QR code, or preview everything risk-free in Demo Mode.</p>
+        </div>
+        <div class="mini-card">
+          <strong>2. Filter clutter</strong>
+          <p>Use one-tap chips for Deleted Accounts, Archived, or High Unread while keeping friends &amp; owned groups.</p>
+        </div>
+        <div class="mini-card">
+          <strong>3. Quarantine or clean</strong>
+          <p>Run a Dry-Run, soft-Archive+Mute first, or permanently clean with a pre-delete chat backup.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: CONNECT & ONBOARD -->
+    <section id="view-connect" class="view-section">
+      <div class="hero-grid">
+        <article class="panel stack-lg">
+          <div class="stack-sm">
+            <h1 class="h1">Declutter Telegram without risking what matters.</h1>
+            <p class="lead">Local-first curation for Groups, Channels, and DMs. All credentials stay on your computer or OS Credential Vault.</p>
+          </div>
+
+          <div class="status-strip" id="connect-status-strip">
+            <div class="stat-tile">
+              <span class="stat-label">Credentials</span>
+              <strong id="cred-status-val" class="stat-value">Not saved</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Telegram Session</span>
+              <strong id="session-status-val" class="stat-value">Signed out</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Safety Lock</span>
+              <strong class="stat-value text-safe">Bots · Saved · System</strong>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="scan-live-btn" type="button" class="btn btn-primary">Connect &amp; Scan Chats</button>
+            <button id="demo-mode-btn" type="button" class="btn btn-secondary">Explore Demo Workspace</button>
+          </div>
+          <p id="connect-feedback" class="inline-feedback hidden" role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="panel stack-md">
+          <div class="panel-head">
+            <h2 class="h2">Telegram Sign-In</h2>
+            <div class="segmented" role="tablist" aria-label="Sign in method">
+              <button type="button" class="seg-btn is-active" data-auth-tab="creds">1. API Keys</button>
+              <button type="button" class="seg-btn" data-auth-tab="qr">2. QR Login</button>
+              <button type="button" class="seg-btn" data-auth-tab="otp">3. Phone OTP</button>
+            </div>
+          </div>
+
+          <!-- Tab A: API Credentials -->
+          <form id="creds-form" class="stack-md" data-auth-panel="creds" novalidate>
+            <div class="field">
+              <label for="api-id-input" class="field-label">Telegram App api_id</label>
+              <input id="api-id-input" type="text" inputmode="numeric" class="text-input" autocomplete="off" required>
+              <p class="field-helper">Get this from my.telegram.org under API development tools.</p>
+            </div>
+            <div class="field">
+              <label for="api-hash-input" class="field-label">Telegram App api_hash</label>
+              <input id="api-hash-input" type="password" class="text-input" autocomplete="off" required>
+              <p class="field-helper">Stored in your OS Credential Manager when available.</p>
+            </div>
+            <div class="field">
+              <label for="phone-input" class="field-label">Phone Number (with country code)</label>
+              <input id="phone-input" type="tel" class="text-input" placeholder="+919876543210" autocomplete="tel" required>
+              <p class="field-helper">Include + and country code without spaces.</p>
+            </div>
+            <p id="creds-error" class="field-error hidden" role="alert"></p>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary">Save Credentials</button>
+              <button id="clear-creds-btn" type="button" class="btn btn-subtle">Clear Saved Keys</button>
+            </div>
+          </form>
+
+          <!-- Tab B: QR Code Login -->
+          <div id="qr-panel" class="stack-md hidden" data-auth-panel="qr">
+            <p class="muted">Scan with Telegram Mobile: Settings &rarr; Devices &rarr; Link Desktop Device.</p>
+            <div id="qr-box" class="qr-box" aria-live="polite">
+              <span class="muted">Click Generate QR Code after saving API keys.</span>
+            </div>
+            <div class="action-row">
+              <button id="start-qr-btn" type="button" class="btn btn-primary">Generate QR Code</button>
+            </div>
+          </div>
+
+          <!-- Tab C: Phone OTP + 2FA -->
+          <div id="otp-panel" class="stack-md hidden" data-auth-panel="otp">
+            <form id="otp-start-form" class="stack-sm">
+              <button type="submit" class="btn btn-secondary">Send Login Code to Telegram App</button>
+            </form>
+            <form id="otp-verify-form" class="stack-md">
+              <div class="field">
+                <label for="otp-code-input" class="field-label">Login Code (OTP)</label>
+                <input id="otp-code-input" type="text" inputmode="numeric" class="text-input" autocomplete="one-time-code">
+              </div>
+              <button type="submit" class="btn btn-primary">Verify Code</button>
+            </form>
+            <form id="twofa-form" class="stack-md hidden">
+              <div class="field">
+                <label for="twofa-input" class="field-label">2-Step Verification Password</label>
+                <input id="twofa-input" type="password" class="text-input" autocomplete="current-password">
+              </div>
+              <button type="submit" class="btn btn-primary">Unlock 2FA</button>
+            </form>
+            <p id="otp-error" class="field-error hidden" role="alert"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CURATE & PROTECT -->
+    <section id="view-curate" class="view-section hidden">
+      <div class="curate-toolbar panel">
+        <div class="toolbar-row">
+          <div class="segmented" role="tablist" aria-label="Chat category">
+            <button type="button" role="tab" class="seg-btn is-active" data-bucket="GROUP_CHANNEL" aria-selected="true">
+              Groups &amp; Channels <span id="count-groups" class="mini-badge">0</span>
+            </button>
+            <button type="button" role="tab" class="seg-btn" data-bucket="FRIEND" aria-selected="false">
+              Friends &amp; DMs <span id="count-friends" class="mini-badge">0</span>
+            </button>
+          </div>
+
+          <div class="toolbar-meta">
+            <label for="sort-select" class="sr-only">Sort chats</label>
+            <select id="sort-select" class="select-control">
+              <option value="noise">Sort: Highest Clutter Score</option>
+              <option value="index">Sort: Telegram Order</option>
+              <option value="unread">Sort: Most Unread</option>
+              <option value="inactive">Sort: Longest Inactive</option>
+              <option value="title">Sort: Name A–Z</option>
+            </select>
+            <button id="rescan-btn" type="button" class="btn btn-secondary">Rescan</button>
+          </div>
+        </div>
+
+        <div class="filter-chips" role="group" aria-label="Smart clutter filters">
+          <button type="button" class="chip is-active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="remove">Queued to Clean</button>
+          <button type="button" class="chip" data-filter="keep">Protected / Kept</button>
+          <button type="button" class="chip" data-filter="deleted_account">Deleted Accounts</button>
+          <button type="button" class="chip" data-filter="archived">Archived</button>
+          <button type="button" class="chip" data-filter="high_unread">50+ Unread</button>
+          <button type="button" class="chip" data-filter="inactive_90d">Inactive 90d+</button>
+          <button type="button" class="chip" data-filter="owned">Created by You</button>
+          <button type="button" class="chip" data-filter="promo_risk">Promo Risk</button>
+          <button type="button" class="chip" data-filter="new">New Since Last</button>
+        </div>
+
+        <div class="bulk-bar">
+          <span id="visible-summary" class="muted tabular">Showing 0 chats</span>
+          <div class="action-row">
+            <button id="keep-visible-btn" type="button" class="btn btn-subtle">Keep All Visible</button>
+            <button id="remove-visible-btn" type="button" class="btn btn-subtle">Queue Visible for Clean</button>
+            <button id="edit-rules-btn" type="button" class="btn btn-subtle">Edit Keep Rules</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="curate-layout">
+        <div class="panel list-panel">
+          <div id="protected-summary-banner" class="safe-banner" role="status">
+            Always protected: 0 Bots, 0 Saved Messages, 0 Telegram System chats
+          </div>
+
+          <div id="chat-list-skeleton" class="skeleton-stack hidden" aria-hidden="true">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+
+          <div id="chat-list-empty" class="empty-state hidden">
+            <h3 class="h3">No chats match this view</h3>
+            <p class="muted">Adjust your search or filter chips, or scan your Telegram account.</p>
+            <button id="reset-filters-btn" type="button" class="btn btn-secondary">Clear Filters</button>
+          </div>
+
+          <ul id="chat-list" class="chat-list" aria-label="Scanned Telegram chats"></ul>
+
+          <div id="pagination-bar" class="pagination-bar hidden">
+            <button id="load-more-btn" type="button" class="btn btn-secondary">Show More</button>
+          </div>
+        </div>
+
+        <aside class="panel inspector-panel" aria-label="Selection summary">
+          <div class="hygiene-gauge-wrap">
+            <svg class="hygiene-ring" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+              <circle id="hygiene-ring-arc" class="ring-arc" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+            </svg>
+            <div class="hygiene-ring-center">
+              <strong id="hygiene-keep-pct" class="tabular">0%</strong>
+              <span>Protected</span>
+            </div>
+          </div>
+          <div class="ratio-bar" aria-hidden="true">
+            <div id="ratio-bar-keep" class="ratio-keep" style="width:50%"></div>
+            <div id="ratio-bar-remove" class="ratio-remove" style="width:50%"></div>
+          </div>
+          <h2 class="h2">Cleanup Summary</h2>
+          <div class="summary-metrics">
+            <div class="metric-row">
+              <span>Keeping (Safe)</span>
+              <strong id="summary-keep-count" class="tabular text-safe">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Queued Groups / Channels</span>
+              <strong id="summary-remove-groups" class="tabular text-danger">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Queued Friends / DMs</span>
+              <strong id="summary-remove-friends" class="tabular text-danger">0</strong>
+            </div>
+          </div>
+          <p class="muted small">Changes sync automatically to your local keep files when Auto-Save Keep Rules is enabled.</p>
+          <div class="stack-sm">
+            <button id="go-execute-btn" type="button" class="btn btn-primary">Review &amp; Execute</button>
+            <button id="quick-dryrun-btn" type="button" class="btn btn-secondary">Run Safe Dry-Run</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CONFIRM & EXECUTE -->
+    <section id="view-execute" class="view-section hidden">
+      <div class="execute-grid">
+        <article class="panel stack-lg">
+          <div>
+            <h1 class="h2">Final Safety Review</h1>
+            <p class="muted">Choose how to handle the queued chats. Nothing leaves Telegram until you confirm below.</p>
+          </div>
+
+          <div class="summary-cards-3">
+            <div class="stat-tile">
+              <span class="stat-label">Groups Queued</span>
+              <strong id="exec-groups-count" class="stat-value tabular">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Friends Queued</span>
+              <strong id="exec-friends-count" class="stat-value tabular">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Protected Permanently</span>
+              <strong id="exec-protected-count" class="stat-value tabular text-safe">0</strong>
+            </div>
+          </div>
+
+          <fieldset class="field-group">
+            <legend class="field-label">Action Mode</legend>
+            <label class="radio-card">
+              <input type="radio" name="exec-action" value="dry_run" checked>
+              <span>
+                <strong>Dry-Run Simulation</strong>
+                <small>Preview exact actions and log output without altering any Telegram chats.</small>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="exec-action" value="quarantine">
+              <span>
+                <strong>Soft Quarantine (Archive + Mute)</strong>
+                <small>Reversible safety staging: moves chats to Archive and mutes them before deleting later.</small>
+              </span>
+            </label>
+            <label class="radio-card radio-card-danger">
+              <input type="radio" name="exec-action" value="delete">
+              <span>
+                <strong>Permanent Cleanup (Leave / Delete)</strong>
+                <small>Leaves selected Groups/Channels and deletes selected DM histories.</small>
+              </span>
+            </label>
+          </fieldset>
+
+          <div id="delete-options-panel" class="stack-md hidden">
+            <div class="field">
+              <label for="revoke-scope-select" class="field-label">Friends DM Deletion Scope</label>
+              <select id="revoke-scope-select" class="select-control">
+                <option value="self">Only on my side (Recommended — faster &amp; safer)</option>
+                <option value="both">For both sides (Delete for everyone)</option>
+              </select>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="backup-before-delete-chk" type="checkbox">
+              <span>Export HTML &amp; JSON chat backup locally before deleting</span>
+            </label>
+
+            <div class="field">
+              <label for="confirm-phrase-input" class="field-label">Type <code>YES DELETE</code> to unlock permanent cleanup</label>
+              <input id="confirm-phrase-input" type="text" class="text-input" autocomplete="off">
+              <p id="exec-error" class="field-error hidden" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="start-job-btn" type="button" class="btn btn-primary">Start Execution</button>
+            <button id="back-curate-btn" type="button" class="btn btn-subtle">Back to Curate</button>
+          </div>
+        </article>
+
+        <article class="panel stack-md">
+          <div class="panel-head">
+            <h2 class="h2">Live Execution Queue</h2>
+            <span id="job-status-badge" class="status-badge">Idle</span>
+          </div>
+
+          <div class="progress-wrap" aria-live="polite">
+            <div class="progress-meta">
+              <span id="job-current-label" class="muted">No active job</span>
+              <span id="job-counts-label" class="tabular">0 / 0</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="job-progress-bar">
+              <div class="progress-fill" id="job-progress-fill" style="width:0%"></div>
+            </div>
+            <p id="flood-wait-note" class="field-helper hidden"></p>
+          </div>
+
+          <div class="action-row">
+            <button id="pause-job-btn" type="button" class="btn btn-secondary hidden">Pause</button>
+            <button id="resume-job-btn" type="button" class="btn btn-primary hidden">Resume</button>
+            <button id="cancel-job-btn" type="button" class="btn btn-danger hidden">Cancel</button>
+          </div>
+
+          <ul id="job-items-list" class="job-items-list" aria-live="polite"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 4: QUARANTINE -->
+    <section id="view-quarantine" class="view-section hidden">
+      <article class="panel stack-md">
+        <div class="panel-head">
+          <div>
+            <h1 class="h2">Soft Quarantine Staging</h1>
+            <p class="muted">Chats here are archived and muted in Telegram. Restore any you want back, or purge them once sure.</p>
+          </div>
+          <div class="action-row">
+            <button id="restore-all-q-btn" type="button" class="btn btn-secondary">Restore Selected</button>
+            <button id="purge-all-q-btn" type="button" class="btn btn-danger">Delete Selected Permanently</button>
+          </div>
+        </div>
+        <div id="quarantine-empty" class="empty-state">
+          <h3 class="h3">Quarantine is empty</h3>
+          <p class="muted">Select "Soft Quarantine (Archive + Mute)" on the Confirm &amp; Clean step to stage chats safely before deleting.</p>
+        </div>
+        <ul id="quarantine-list" class="chat-list"></ul>
+      </article>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Sticky Bar -->
+  <div id="mobile-dock" class="mobile-dock hidden" role="region" aria-label="Quick selection bar">
+    <span id="mobile-dock-count" class="tabular">0 queued</span>
+    <button id="mobile-execute-btn" type="button" class="btn btn-primary">Review &amp; Clean</button>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card stack-md">
+      <div class="panel-head">
+        <h2 id="settings-title" class="h2">Preferences &amp; Privacy</h2>
+        <button type="button" class="icon-btn modal-close" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="stack-md">
+        <div class="field">
+          <label for="setting-theme" class="field-label">Color Theme</label>
+          <select id="setting-theme" class="select-control">
+            <option value="system">System Automatic</option>
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+          </select>
+        </div>
+        <label class="checkbox-row">
+          <input id="setting-autosave" type="checkbox">
+          <span>Auto-save Keep toggles back to keep_list.txt &amp; keep_friends.txt</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="setting-mask-snippets" type="checkbox">
+          <span>Mask message snippets in UI and saved scan reports (Privacy Mode)</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="setting-backup-default" type="checkbox">
+          <span>Default to backing up Friends chats before permanent deletion</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="setting-notifications" type="checkbox">
+          <span>Notify me when a long cleanup finishes</span>
+        </label>
+        <hr class="divider">
+        <div class="field">
+          <label for="new-profile-input" class="field-label">Create or Switch Account Profile</label>
+          <div class="inline-form">
+            <input id="new-profile-input" type="text" class="text-input" placeholder="work">
+            <button id="switch-profile-btn" type="button" class="btn btn-secondary">Switch</button>
+          </div>
+          <p class="field-helper">Use lowercase letters, digits, '-' or '_'.</p>
+        </div>
+        <div class="action-row">
+          <button id="purge-reports-btn" type="button" class="btn btn-danger">Delete Plaintext Scan Reports</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Editor Modal -->
+  <div id="rules-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+    <div class="modal-card stack-md">
+      <div class="panel-head">
+        <h2 id="rules-modal-title" class="h2">Edit Keep Rules</h2>
+        <button type="button" class="icon-btn modal-close" aria-label="Close rules editor">&times;</button>
+      </div>
+      <div class="field">
+        <label for="rules-textarea" class="field-label">One rule per line (Title, @username, or ID)</label>
+        <textarea id="rules-textarea" rows="8" class="text-input mono"></textarea>
+        <p class="field-helper">Saved directly to your active keep file and applied immediately.</p>
+      </div>
+      <div class="action-row">
+        <button id="save-rules-btn" type="button" class="btn btn-primary">Save &amp; Apply Rules</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Modal -->
+  <div id="shortcuts-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="modal-card stack-md">
+      <div class="panel-head">
+        <h2 id="shortcuts-title" class="h2">Keyboard Shortcuts</h2>
+        <button type="button" class="icon-btn modal-close" aria-label="Close shortcuts">&times;</button>
+      </div>
+      <ul class="shortcut-list">
+        <li><span>Focus search</span><span><kbd>/</kbd> or <kbd>Ctrl+K</kbd></span></li>
+        <li><span>Move selection up / down</span><span><kbd>K</kbd> / <kbd>J</kbd></span></li>
+        <li><span>Toggle Keep / Clean on focused row</span><span><kbd>Space</kbd></span></li>
+        <li><span>Open shortcuts</span><span><kbd>?</kbd></span></li>
+        <li><span>Close modal or clear search</span><span><kbd>Esc</kbd></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
