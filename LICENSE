@@ -1,21 +1,27 @@
-MIT License
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
 
-Copyright (c) 2026 ClearGram Studio Contributors
+Copyright (c) 2026-2027 mxcro (mxcro-exe). All Rights Reserved.
+Project: ClearGram Studio — Local-First Telegram Cleaner
+Repository: https://github.com/mxcro-exe/telegram-cleaner-
+Author & Maintainer: mxcro (https://github.com/mxcro-exe)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+NOTICE TO ALL RECIPIENTS AND USERS:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+All original source code, architecture, UI layouts, stylesheets, visual
+configurations, animated SVG assets, scripts, backend handlers, build tooling,
+and documentation contained in this repository (excluding third-party
+open-source dependencies, institutional marks, and upstream packages governed by their respective licenses)
+are the exclusive proprietary work built and maintained by mxcro (mxcro-exe).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Terms & Restrictions:
+1. No license or permission is granted to copy, reproduce, publish, distribute,
+   sublicense, sell, mirror, scrape, or create derivative works from this
+   repository, in whole or in part, in any medium, without prior express
+   written permission from the copyright holder (mxcro).
+2. Unauthorized redistribution, rebranding, or removal of copyright and
+   attribution notices crediting mxcro (mxcro-exe) is strictly prohibited.
+3. Inspection or lawful personal use does not transfer any intellectual
+   property rights, ownership, or commercial license.
+
+For licensing, collaboration, or written authorization inquiries, contact
+mxcro (mxcro-exe) via GitHub: https://github.com/mxcro-exe

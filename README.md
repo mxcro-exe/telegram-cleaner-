@@ -8,7 +8,8 @@
 ![Telethon](https://img.shields.io/badge/Telethon-MTProto-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Local_Studio-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-Installable-EC4899?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)
+[![Author](https://img.shields.io/badge/BUILT_BY-mxcro--exe-0F172A?style=for-the-badge&logo=github)](https://github.com/mxcro-exe)
+[![License](https://img.shields.io/badge/LICENSE-PROPRIETARY_%C2%A9_mxcro-EF4444?style=for-the-badge)](./LICENSE)
 
 </div>
 
@@ -81,6 +82,15 @@ pytest
 ```
 
 > **Privacy Reminder:** Never commit your local `.session` files or real `config.json` / personal keep lists. This repo ships only `config.example.json` and empty template lists.
+
+---
+
+## License & Author
+
+**Built & Maintained by [mxcro (`mxcro-exe`)](https://github.com/mxcro-exe)**  
+**Copyright © 2026–2027 mxcro (mxcro-exe). All Rights Reserved.**
+
+This project (*ClearGram Studio — Local-First Telegram Cleaner*) is distributed under a **Proprietary Software License — All Rights Reserved**. See [`LICENSE`](./LICENSE) for full terms, third-party exclusions, and authorization contact details.
 
 <div align="center">
 <br/>
